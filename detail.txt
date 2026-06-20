@@ -1,0 +1,31 @@
+System Architecture Flow Explanation៖
+
+១. IoT Devices Section (ផ្នែកឧបករណ៍ និងសេនស័រចុងជួរ)៖
+
+Publish Data (ការផ្ញើទិន្នន័យ)៖ ឧបករណ៍អានតម្លៃដូចជា Smart Light Sensor (LDR), Temperature Sensor (DHT22) និង Motion Sensor (PIR) ធ្វើការបាញ់ទិន្នន័យបរិស្ថានក្នុងថ្នាក់រៀនជាបន្តបន្ទាប់ទៅកាន់ Gateway។
+
+Subscribe Commands (ការទទួលបញ្ជា)៖ ឧបករណ៍អនុវត្តដូចជា Smart Air Conditioner និង Smart Projector រង់ចាំទទួលបទបញ្ជាត្រឡប់មកវិញពី Gateway ដើម្បីបើក ឬបិទស្វ័យប្រវត្ត។
+
+២. IoT Gateway - Edge Layer (Mini PC ផ្ទៃក្នុងថ្នាក់រៀន)៖
+
+ដើរតួជាខួរក្បាលកណ្តាលប្រចាំថ្នាក់រៀន ដោយរត់ MQTT Broker សម្រាប់ទទួល/បញ្ជូនទិន្នន័យល្បឿនលឿន និងមាន Local Database (MySQL) សម្រាប់រក្សាទុកទិន្នន័យជាបណ្តោះអាសន្ន។
+
+Control Offline៖ ធានាដំណើរការបញ្ជាឧបករណ៍ និងរត់កូដលក្ខខណ្ឌ (Rule-Based Logic) បាន ១០០% ទោះបីជាប្រព័ន្ធបណ្តាញអ៊ីនធឺណិតខាងក្រៅត្រូវបានកាត់ផ្តាច់ក៏ដោយ តាមរយៈការគ្រប់គ្រងផ្ទាល់ពីផ្ទាំង Local Control Dashboard។
+
+៣. Cloud Online Platform - Cloud Layer (DigitalOcean VPS)៖
+
+រត់ជា Web / API Server (Laravel) ដែលមានតួនាទីសំខាន់ៗចំនួន ៤ គឺ៖ Device Manager (គ្រប់គ្រងឧបករណ៍), Data Storage (ផ្ទុកទិន្នន័យធំ), User Management (គ្រប់គ្រងគណនីអ្នកប្រើប្រាស់) និង Real-time Dashboard។
+
+ធ្វើការផ្លាស់ប្តូរ និងទទួលទិន្នន័យ (Receive / Response Data) ជាមួយ IoT Gateway ជានិច្ចនៅពេលមានអ៊ីនធឺណិត និងតភ្ជាប់ពីរទិសដៅ (Bi-directional) ជាមួយ Smart Classroom Mobile App (Flutter) សម្រាប់ឱ្យអ្នកប្រើប្រាស់តាមដាន និងបញ្ជាពីចម្ងាយ។
+
+៤. Cloud AI Engine (Google Cloud Vertex AI)៖
+
+ទទួលទិន្នន័យជាខ្សែប្រវត្តិ (Data Pipeline) ពី Cloud Online Platform ដើម្បីយកទៅវិភាគ និងដំណើរការមុខងារវៃឆ្លាតកម្រិតសហគ្រាស (Enterprise AI) រួមមាន៖
+
+Energy Forecasting៖ ព្យាករណ៍ទិន្នន័យ និងនិន្នាការនៃការប្រើប្រាស់ថាមពលអគ្គិសនី។
+
+Anomaly Detection៖ ស្វែងរកការប្រើប្រាស់ភ្លើងខុសប្រក្រតី។
+
+Predictive Maintenance៖ វិភាគរកសញ្ញាខូចខាតមុនពេលឧបករណ៍ឈប់ដំណើរការ។
+
+AI Model Training៖ ការបង្ហាត់ម៉ូដែលស្វ័យប្រវត្តនៅលើពពកតាមរយៈ Vertex AI / AutoML។
